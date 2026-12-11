@@ -21,6 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   api-key-login, health probe, text-formatting detection). Some reverse
   proxies and WAFs reject the default `python-requests` agent with a 403.
   Unset keeps today's behaviour.
+- With `REDMINE_TAGS_ENABLED=true`, `list_redmine_issues` accepts a `tags` key
+  in `filters` (`{"tags": "Backend"}`, `"Backend|Urgent"`, `"!*"`), the filter
+  the additional_tags plugin registers on `IssueQuery`. It was refused as an
+  unregistered key, so issues could be tagged but not listed by tag. With the
+  flag off it is still refused.
 
 ### Changed
 - The server no longer serves fastmcp listen streams. Clients on MCP protocol
